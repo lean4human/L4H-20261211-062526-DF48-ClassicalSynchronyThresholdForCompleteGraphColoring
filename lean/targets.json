@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062526-DF48-ClassicalSynchronyThresholdForCompleteGraphColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact diagonal probability at which a synchronous classical strategy first becomes optimal.\n\nFor each allowed pair of sizes, put\n$$\nq=\\left\\lfloor\\frac{n}{m}\\right\\rfloor,\\qquad\nr=n\\bmod m,\\qquad\nB=mq^2+(2q+1)r,\\qquad\nd=m-2.\n$$\n\nDefine the proposed threshold by\n$$\na_0=2n-d,\\qquad\nD=a_0^2-4d(B-n),\\qquad\nk=\n\\begin{cases}\n0 & d=0,\\\\\n\\left\\lfloor\\dfrac{a_0-\\lfloor\\sqrt D\\rfloor+2d-1}{2d}\\right\\rfloor & d>0.\n\\end{cases}\n$$\n$$\nT=B-n-dk(k-1),\\qquad\np_{\\mathrm{crit}}(n,m)=\\frac{T}{(n-1)(n-dk)+T}.\n$$\n\nProve that for every real $p\\in[0,1]$ there exists a synchronous classical strategy that is optimal among all classical strategies if and only if $p\\ge p_{\\mathrm{crit}}(n,m)$. In particular, at $p=p_{\\mathrm{crit}}(n,m)$ a synchronous strategy attains the classical optimum.",
+          "title": "Exact threshold for classical synchronous optimality in complete graph coloring",
+          "value": "Gives the exact smallest probability of equal inputs at which synchronization can attain the best classical winning probability, for every number of vertices and colors in the stated range."
+        },
+        "zh": {
+          "statement": "求同步经典策略开始达到最优的精确对角权重。\n\n对每一组满足假设的参数，令\n$$\nq=\\left\\lfloor\\frac{n}{m}\\right\\rfloor,\\qquad\nr=n\\bmod m,\\qquad\nB=mq^2+(2q+1)r,\\qquad\nd=m-2.\n$$\n\n待证的临界值公式为\n$$\na_0=2n-d,\\qquad\nD=a_0^2-4d(B-n),\\qquad\nk=\n\\begin{cases}\n0 & d=0,\\\\\n\\left\\lfloor\\dfrac{a_0-\\lfloor\\sqrt D\\rfloor+2d-1}{2d}\\right\\rfloor & d>0.\n\\end{cases}\n$$\n$$\nT=B-n-dk(k-1),\\qquad\np_{\\mathrm{crit}}(n,m)=\\frac{T}{(n-1)(n-dk)+T}.\n$$\n\n证明对每个实数 $p\\in[0,1]$，存在一个在所有经典策略中达到最优的同步经典策略，当且仅当 $p\\ge p_{\\mathrm{crit}}(n,m)$。特别地，在 $p=p_{\\mathrm{crit}}(n,m)$ 时，同步策略可以达到经典最优值。",
+          "title": "完全图着色博弈中经典同步策略最优的精确临界值",
+          "value": "对指定范围内的每一组顶点数和颜色数，精确确定同步策略能够达到经典最优获胜概率所需的最小相同输入概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Bolduc",
+          "Michael Jennings"
+        ],
+        "locator": "Section Five, subsection One, the second sentence of the first paragraph, specifically the classical part of the question about the threshold for synchronous optimality, printed page twenty-eight.",
+        "path": "README.md",
+        "prior_credit": "Will Bolduc and Michael Jennings posed the threshold question, proved a sufficient bound for synchrony, and gave a finite search when there are at least three colors. The Trureturing formalization establishes the two scores for the low diagonal classical value. The threshold formula here is derived from those scores.",
+        "revision": "3a141acff0afd32bd52b1c337ea17f0e89d99db4",
+        "sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3"
+      },
+      "state": "preparing",
+      "target_digest": "a406aeea75dde8a902bb60e2f92bf8535dbdf606058747a60b0d053ef61a923d"
+    }
+  }
 }
