@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two colors are included and the smallest admissible vertex count is three, while equal sizes are excluded by the source.",
+      "clause": "size-domain",
+      "conclusion": "Every admissible size pair must satisfy the threshold characterization for the whole probability interval.",
+      "definitions": "The finite sets of vertices and colors have cardinalities given by the respective natural numbers.",
+      "dependencies": "The size restrictions are stated in the first paper section, subsection two, where the trivial cases are handled separately.",
+      "hypotheses": "The first implication requires at least two colors and the second requires strictly more vertices than colors.",
+      "nonvacuity": "There are admissible size pairs, for instance three vertices and two colors, with nonempty input and output sets.",
+      "quantifiers": "The universal binders range over every natural vertex count and every natural color count.",
+      "scope_and_credit": "Bolduc and Jennings set this exact nontrivial size range in their original definition of the complete graph coloring game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero remainder gives equal-sized color classes, and exactly two colors gives a zero common-block color count.",
+      "clause": "balanced-quantities",
+      "conclusion": "The definitions give the balanced collision total and the number of common-block colors used in the proposed threshold.",
+      "definitions": "Natural division and remainder agree with the displayed floor and modulus, and the balanced square sum counts all ordered color collisions in a balanced synchronous table.",
+      "dependencies": "The paper theorem on the optimal classical synchronous strategy in subsection three point two gives the balanced square sum. The fixed dossier supplies the common-block count.",
+      "hypotheses": "The color count is positive, the remainder is below that count, and subtracting two colors is valid because at least two colors are required.",
+      "nonvacuity": "Balanced tables exist because the vertex set can be partitioned into classes of quotient size and classes one larger.",
+      "quantifiers": "The quotient, remainder, balanced square sum and reserved color count are determined separately for each admissible size pair.",
+      "scope_and_credit": "The original authors establish the balanced synchronous collision count, and Trureturing supplies the two-score expression motivating the new arithmetic definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero common-block color count selects zero directly. For positive count the divisor is positive and the integer floor expression includes exact integral roots.",
+      "clause": "integer-root-index",
+      "conclusion": "The index agrees with the proposed integer expression and selects the segment of the common-block score used at the crossing.",
+      "definitions": "The Lean square root is the natural floor of the nonnegative real square root, and natural division gives the outside floor. The two branches reproduce the manuscript cases.",
+      "dependencies": "The source asks for the threshold in section five, subsection one. The integer-root formula is a proposed evaluation of the crossing derived from the fixed two-score result in the implementation handoff.",
+      "hypotheses": "The balanced sum exceeds the vertex count since some colors repeat. For positive common-block color count, the supplied derivation brackets the smaller root between zero and the quotient. The discriminant is positive and the square root is strictly below the first coefficient.",
+      "nonvacuity": "The supplied derivation bounds the selected index by the quotient. This ensures the segment is feasible among the common-block candidates.",
+      "quantifiers": "For every allowed size pair the index is fixed solely by the vertex and color counts, before the real probability is quantified.",
+      "scope_and_credit": "The original question belongs to Bolduc and Jennings. The displayed integer-root expression is the proposed closed form in this registration, motivated by the Trureturing classical value theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two colors the correction product vanishes even though the natural predecessor of zero is zero. Otherwise the index is positive, so the predecessor agrees with ordinary subtraction.",
+      "clause": "threshold-value",
+      "conclusion": "The real ratio expresses the proposed exact crossing probability, with the same numerator and entire denominator as the manuscript.",
+      "definitions": "The natural numerator and denominator reproduce the displayed products and subtractions, followed by real division so the threshold is a probability.",
+      "dependencies": "Section two, subsection one of the paper gives the affine score and probability conversion. The handoff derives this ratio from the crossing of the two scores in the fixed dossier.",
+      "hypotheses": "The selected index is bounded by the quotient, so the product of the common-block color count and index is strictly below the vertex count. The balanced excess minus the indicated index product is positive.",
+      "nonvacuity": "The denominator is positive and exceeds the positive numerator because the remaining slope and the vertex count minus one are positive. The ratio lies strictly between zero and one.",
+      "quantifiers": "The proposed threshold is a real number determined by each admissible natural size pair.",
+      "scope_and_credit": "The ratio is the proposed answer to the authors’ independent threshold question. The upstream theorem supplies the low-diagonal score comparison used in deriving it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source treats zero and one directly in subsection one point two, and the target includes both endpoint games.",
+      "clause": "probability-domain",
+      "conclusion": "The characterization is required at arbitrary real probabilities, covering the full interval for each fixed size pair.",
+      "definitions": "The real probability is the total probability mass of equal inputs in the ordered referee distribution.",
+      "dependencies": "Section one, subsection two specifies the input distribution and its endpoint behavior. Theorem two point one point two gives upward persistence of synchronous optimality.",
+      "hypotheses": "The two nonstrict inequalities give precisely the closed unit interval as in both translations and the frozen manuscript.",
+      "nonvacuity": "The unit interval is nonempty and contains interior weights as well as both endpoints, with valid referee distributions at each weight.",
+      "quantifiers": "Every real probability in the closed unit interval is explicitly quantified after the size-dependent threshold definitions.",
+      "scope_and_credit": "The original authors focus on interior probabilities and explicitly give optimal endpoint strategies. The frozen statement includes those boundary cases in the exact characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two colors the tables remain arbitrary, including unequal constant tables and identical balanced tables.",
+      "clause": "local-response-tables",
+      "conclusion": "The finite table-pair space contains every pure classical strategy and supplies the atoms for mixed strategies.",
+      "definitions": "The first function is Alice’s local table and the second is Bob’s local table. Each is evaluated only on its own input.",
+      "dependencies": "The first paragraph of section three defines pure classical strategies as pairs of deterministic local functions. The fixed Lean source defines the identical table type.",
+      "hypotheses": "Both functions are arbitrary total functions with the same vertex and color domains, in accord with the classical model.",
+      "nonvacuity": "Both vertex and color sets are nonempty and constant response tables exist, giving a nonempty deterministic strategy space.",
+      "quantifiers": "Each deterministic strategy ranges over the product of all functions from the finite vertex set to the finite color set.",
+      "scope_and_credit": "This definition comes from the original coloring game by Bolduc and Jennings and permits every classical deterministic response without imposing synchrony.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero diagonal mass only off-diagonal winning pairs contribute. At unit diagonal mass only diagonal winning pairs contribute.",
+      "clause": "ordered-weighted-winning",
+      "conclusion": "The sum is the winning probability of a deterministic pair for exactly the weighted complete graph coloring game in the manuscript.",
+      "definitions": "An ordered pair contributes its prescribed weight exactly when equality of inputs is equivalent to equality of outputs. Otherwise its contribution is zero.",
+      "dependencies": "The paper section one, subsection two specifies the ordered distribution and equivalence predicate. The fixed upstream definitions of input weight and deterministic win use the same quantities.",
+      "hypotheses": "The size restrictions make both input weight denominators positive, and the probability bounds make both weights nonnegative.",
+      "nonvacuity": "There are the vertex count many diagonal pairs and the vertex count times its predecessor many off-diagonal ordered pairs. Their weights sum to one.",
+      "quantifiers": "The sum ranges over every ordered vertex pair, with each deterministic response table evaluated on the corresponding input.",
+      "scope_and_credit": "These are the original authors’ game weights and winning condition, including both orientations of every off-diagonal pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses include all deterministic strategies. Zero-weight table pairs have zero contribution even when their tables differ.",
+      "clause": "classical-mixtures",
+      "conclusion": "The weighted sum evaluates the success probability of every classical strategy allowed by the problem.",
+      "definitions": "A real standard simplex supplies nonnegative weights totaling one. The displayed sum is the expected deterministic winning probability under that distribution.",
+      "dependencies": "The paper section two, subsection two permits shared randomness before inputs and describes distributions over pure strategies. The official upstream mixed-win definition is identical.",
+      "hypotheses": "The mixture is a single probability distribution on complete tables and is fixed independently of the particular sampled input pair.",
+      "nonvacuity": "The nonempty table space has point-mass distributions, and the finite simplex also admits random mixtures. The linear expectation is well-defined.",
+      "quantifiers": "The standard simplex over the entire finite table space permits any distribution of local response-table pairs.",
+      "scope_and_credit": "Bolduc and Jennings supply the classical mixed strategy model. The related Trureturing theorem also optimizes over the full standard simplex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold equality the existence direction is required. At zero probability distinct constant responses win surely while synchrony forces a collision. At unit probability identical constant tables win surely.",
+      "clause": "synchronous-optimum-iff",
+      "conclusion": "Existence of a synchronous global maximizer implies the probability is at least the proposed threshold, and conversely every probability at or above it admits such a maximizer. Equality is explicitly included.",
+      "definitions": "The supportwise equality of local responses is equivalent to guaranteed same-output responses on each equal input because all distribution weights are nonnegative. The universal inequality expresses attaining the largest classical winning probability.",
+      "dependencies": "The source gives synchrony in section one, the balanced synchronous value in section three, and upward persistence in theorem two point one point two. The fixed low-diagonal result supplies the competing scores; the exact global threshold bridge is a pending formal proof.",
+      "hypotheses": "The full classical strategy class, stipulated real probability interval, and fixed size restrictions apply to both directions of the equivalence.",
+      "nonvacuity": "The simplex contains synchronous and nonsynchronous point masses. The finite space of pure strategies has a maximizer, whose point mass attains the maximum over all mixtures.",
+      "quantifiers": "For each size pair and probability the existential strategy is drawn from the full simplex, each positive-weight deterministic pair agrees on every input, and the comparison is universal over all classical mixtures.",
+      "scope_and_credit": "The second sentence of the original authors’ open problems paragraph explicitly asks for the threshold. This is its classical branch. The separate low-diagonal value problem has a verified proof of the value formula and the threshold expression is a subsequent proposed closed form.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e05662272f9283ff1d377c9de2667b32bd50c944637721059b2c3c2201fb9e0",
+  "repository": "lean4human/L4H-20261211-062526-DF48-ClassicalSynchronyThresholdForCompleteGraphColoring",
+  "reviewer_operation": "site-review-Dnj-DX15vbdjBQNEu5SvRCL4uA5XqE39gbm5aEOdcYk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover every mathematical obligation in the frozen manuscript: the size and probability domains, balanced quantities, integer-root branch, full rational threshold, local response tables, normalized ordered winning probability, arbitrary probability mixtures, synchrony on the support, universal classical optimality and both directions including equality. The source explicitly asks for this threshold as a separate classical subquestion in section five, subsection one. The original paper gives the game model, the balanced optimum among synchronous strategies, the sufficient high-weight interval, and a finite intersection search. The fixed low-diagonal result is related evidence for the candidate expression, with a separate full-interval formal proof gap. The formula review establishes identical decoded mathematical content in both languages and the frozen target.",
+  "source_digest": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3",
+  "target_id": "proposition"
+}

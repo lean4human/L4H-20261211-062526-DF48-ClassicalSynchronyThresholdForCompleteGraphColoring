@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m$ be natural numbers with $2\\le m<n$, and let $p\\in[0,1]$.",
+      "id": "size-domain",
+      "lean_fragment": "∀ (n m : ℕ), 2 ≤ m → m < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q=\\left\\lfloor\\frac{n}{m}\\right\\rfloor,\\qquad\nr=n\\bmod m,\\qquad\nB=mq^2+(2q+1)r,\\qquad\nd=m-2.",
+      "id": "balanced-quantities",
+      "lean_fragment": "let q := n / m\n    let r := n % m\n    let balancedSquares := m * q ^ 2 + (2 * q + 1) * r\n    let d := m - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_0=2n-d,\\qquad\nD=a_0^2-4d(B-n),\\qquad\nk=\n\\begin{cases}\n0 & d=0,\\\\\n\\left\\lfloor\\dfrac{a_0-\\lfloor\\sqrt D\\rfloor+2d-1}{2d}\\right\\rfloor & d>0.\n\\end{cases}",
+      "id": "integer-root-index",
+      "lean_fragment": "let a := 2 * n - d\n    let discriminant := a ^ 2 - 4 * d * (balancedSquares - n)\n    let k := if d = 0 then 0 else (a - Nat.sqrt discriminant + 2 * d - 1) / (2 * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T=B-n-dk(k-1),\\qquad\np_{\\mathrm{crit}}(n,m)=\\frac{T}{(n-1)(n-dk)+T}.",
+      "id": "threshold-value",
+      "lean_fragment": "let numerator := balancedSquares - n - d * k * (k - 1)\n    let denominator := (n - 1) * (n - d * k) + numerator\n    let threshold : ℝ := (numerator : ℝ) / (denominator : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $p\\in[0,1]$",
+      "id": "probability-domain",
+      "lean_fragment": "∀ (p : ℝ), 0 ≤ p → p ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic classical strategy is a pair of local response tables $A,C:[n]\\to[m]$, with outputs $A(x)$ and $C(y)$.",
+      "id": "local-response-tables",
+      "lean_fragment": "let Tables := (Fin n → Fin m) × (Fin n → Fin m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice and Bob receive an ordered pair $(x,y)\\in[n]\\times[n]$. Each diagonal pair has probability $p/n$, and each off-diagonal pair has probability $(1-p)/(n(n-1))$. With outputs $a,b\\in[m]$, they win exactly when $(x=y)\\iff(a=b)$.",
+      "id": "ordered-weighted-winning",
+      "lean_fragment": "let detWin (σ : Tables) : ℝ :=\n        ∑ xy : Fin n × Fin n,\n          if (xy.1 = xy.2 ↔ σ.1 xy.1 = σ.2 xy.2) then\n            if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An arbitrary classical strategy is a probability distribution on such pairs, sampled independently of the referee's input. Its winning probability is the distribution-weighted average of the deterministic winning probabilities.",
+      "id": "classical-mixtures",
+      "lean_fragment": "let mixedWin (ρ : Convexity.StdSimplex ℝ Tables) : ℝ :=\n        ∑ σ : Tables, ρ.weights σ * detWin σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $p\\in[0,1]$ there exists a synchronous classical strategy that is optimal among all classical strategies if and only if $p\\ge p_{\\mathrm{crit}}(n,m)$. In particular, at $p=p_{\\mathrm{crit}}(n,m)$ a synchronous strategy attains the classical optimum.",
+      "id": "synchronous-optimum-iff",
+      "lean_fragment": "(∃ ρ : Convexity.StdSimplex ℝ Tables,\n        (∀ σ : Tables, 0 < ρ.weights σ → ∀ x : Fin n, σ.1 x = σ.2 x) ∧\n        ∀ τ : Convexity.StdSimplex ℝ Tables, mixedWin τ ≤ mixedWin ρ) ↔ threshold ≤ p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a141acff0afd32bd52b1c337ea17f0e89d99db4",
+  "reading": {
+    "en": {
+      "contribution": "A formal proof of the proposed threshold would identify its exact value for every admissible vertex and color count, establish both directions of the optimality characterization, and include the probability endpoints and the tie at the threshold.",
+      "credit": "Will Bolduc and Michael Jennings posed the threshold question in their November 2026 preprint, established the balanced synchronous strategy and a sufficient bound for its optimality, and gave a finite search for at least three colors. Trureturing contributors established the related exact low-diagonal classical value and attainment of both scores. The registered threshold is a proposed closed form derived from those scores.",
+      "motivation": "The minimum diagonal probability for synchronous classical optimality measures when requiring identical responses to equal inputs incurs no loss in the best classical winning probability. The complete graph game supplies a sharp benchmark for the role of synchrony.",
+      "statement": "Determine the exact diagonal probability at which a synchronous classical strategy first becomes optimal.\n\nFor each allowed pair of sizes, put\n$$\nq=\\left\\lfloor\\frac{n}{m}\\right\\rfloor,\\qquad\nr=n\\bmod m,\\qquad\nB=mq^2+(2q+1)r,\\qquad\nd=m-2.\n$$\n\nDefine the proposed threshold by\n$$\na_0=2n-d,\\qquad\nD=a_0^2-4d(B-n),\\qquad\nk=\n\\begin{cases}\n0 & d=0,\\\\\n\\left\\lfloor\\dfrac{a_0-\\lfloor\\sqrt D\\rfloor+2d-1}{2d}\\right\\rfloor & d>0.\n\\end{cases}\n$$\n$$\nT=B-n-dk(k-1),\\qquad\np_{\\mathrm{crit}}(n,m)=\\frac{T}{(n-1)(n-dk)+T}.\n$$\n\nProve that for every real $p\\in[0,1]$ there exists a synchronous classical strategy that is optimal among all classical strategies if and only if $p\\ge p_{\\mathrm{crit}}(n,m)$. In particular, at $p=p_{\\mathrm{crit}}(n,m)$ a synchronous strategy attains the classical optimum.",
+      "title": "Exact threshold for classical synchronous optimality in complete graph coloring"
+    },
+    "zh": {
+      "contribution": "对提出的闭式临界值进行形式化证明，将为每组允许的顶点数与颜色数确定精确阈值，建立同步最优存在性的双向判据，并覆盖临界点取等及概率两端点。",
+      "credit": "Will Bolduc 与 Michael Jennings 在二〇二六年十一月的预印本中提出同步最优阈值问题，证明了均衡同步策略的性质和同步最优的充分界，并在至少三色时给出有限搜索。Trureturing 贡献者证明了相关的低对角权重经典最优值公式和两个分数的可达性。本登记的临界值闭式是由这些分数导出的待证公式。",
+      "motivation": "完全图着色博弈中，使同步经典策略能够达到全体经典策略最优值的最小对角输入概率，精确刻画了同步要求何时不会降低最佳获胜概率，也为研究同步策略提供基准。",
+      "statement": "求同步经典策略开始达到最优的精确对角权重。\n\n对每一组满足假设的参数，令\n$$\nq=\\left\\lfloor\\frac{n}{m}\\right\\rfloor,\\qquad\nr=n\\bmod m,\\qquad\nB=mq^2+(2q+1)r,\\qquad\nd=m-2.\n$$\n\n待证的临界值公式为\n$$\na_0=2n-d,\\qquad\nD=a_0^2-4d(B-n),\\qquad\nk=\n\\begin{cases}\n0 & d=0,\\\\\n\\left\\lfloor\\dfrac{a_0-\\lfloor\\sqrt D\\rfloor+2d-1}{2d}\\right\\rfloor & d>0.\n\\end{cases}\n$$\n$$\nT=B-n-dk(k-1),\\qquad\np_{\\mathrm{crit}}(n,m)=\\frac{T}{(n-1)(n-dk)+T}.\n$$\n\n证明对每个实数 $p\\in[0,1]$，存在一个在所有经典策略中达到最优的同步经典策略，当且仅当 $p\\ge p_{\\mathrm{crit}}(n,m)$。特别地，在 $p=p_{\\mathrm{crit}}(n,m)$ 时，同步策略可以达到经典最优值。",
+      "title": "完全图着色博弈中经典同步策略最优的精确临界值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062526-DF48-ClassicalSynchronyThresholdForCompleteGraphColoring",
+  "review_scope": {
+    "boundary_cases": "Two colors give the zero common-block branch, a zero remainder gives balanced equal classes, and exact threshold equality is included in the optimum side. The two probability endpoints have direct strategies as stated by the paper.",
+    "correspondence": {
+      "conclusion": "The target asks for existence of a globally optimal synchronous classical mixture exactly at and above the proposed threshold for every admissible size pair. Both directions and the equality case are integral obligations.",
+      "correspondence": "The frozen English text and decoded English and Chinese publication statements agree in all formula contents, mathematical definitions, quantifiers and conditions. The Lean terms encode the same probability, local tables, supportwise synchrony and universal optimality comparison.",
+      "definitions": "The source’s finite ordered vertex pair distribution, same-input same-output equivalence, local deterministic table pairs, and full classical mixture space are represented directly. The candidate threshold is expressed using natural quotient, remainder, integer square root and real division.",
+      "hypotheses": "The source restricts the nontrivial vertex and color counts to at least two colors and strictly more vertices. Both probability endpoints treated by the source are retained in the real closed interval.",
+      "reviewer": "site-review-Dnj-DX15vbdjBQNEu5SvRCL4uA5XqE39gbm5aEOdcYk",
+      "scope": "The classical threshold branch is explicitly asked by the original authors. Their distinct classical closed-form value question is already registered and proved. Section three, subsection four gives a finite threshold search for at least three colors. The registered candidate specifies an explicit formula including two colors.",
+      "source_statement": "The exact original question is in the second sentence of the first paragraph of section five, subsection one, printed page twenty-eight, of the November 2026 first arXiv version by Will Bolduc and Michael Jennings."
+    },
+    "dependencies": "The target imports Mathlib and uses finite types, finite sums, natural arithmetic and the real standard simplex. The related fixed Trureturing result uses the same game model and attains both low-diagonal scores. The complete closed-form threshold bridge remains a formal proof obligation.",
+    "domains": "Natural vertex and color counts, real probabilities in the closed unit interval, ordered pairs of finite vertices, functions to finite colors, and real standard simplex distributions over the finite product of table spaces.",
+    "nonvacuity": "At three vertices and two colors the domain already admits both identical and distinct constant tables. Diagonal and off-diagonal weights normalize to one, and positive denominators follow from the size conditions and the index bounds in the supplied derivation.",
+    "preparer": "site-publication-3a141acff0afd32bd52b1c337ea17f0e89d99db4",
+    "reviewer": "site-review-Dnj-DX15vbdjBQNEu5SvRCL4uA5XqE39gbm5aEOdcYk",
+    "source_sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3",
+    "target_digest": "a406aeea75dde8a902bb60e2f92bf8535dbdf606058747a60b0d053ef61a923d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "Section Five, subsection One, the second sentence of the first paragraph, specifically the classical part of the question about the threshold for synchronous optimality, printed page twenty-eight.",
+    "path": "README.md",
+    "prior_credit": "Will Bolduc and Michael Jennings posed the threshold question, proved a sufficient bound for synchrony, and gave a finite search when there are at least three colors. The Trureturing formalization establishes the two scores for the low diagonal classical value. The threshold formula here is derived from those scores.",
+    "revision": "3a141acff0afd32bd52b1c337ea17f0e89d99db4",
+    "sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3"
+  },
+  "source_digest": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3",
+  "sources": {
+    "README.md": {
+      "sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 2 ≤ m → m < n →\n    let q := n / m\n    let r := n % m\n    let balancedSquares := m * q ^ 2 + (2 * q + 1) * r\n    let d := m - 2\n    let a := 2 * n - d\n    let discriminant := a ^ 2 - 4 * d * (balancedSquares - n)\n    let k := if d = 0 then 0 else (a - Nat.sqrt discriminant + 2 * d - 1) / (2 * d)\n    let numerator := balancedSquares - n - d * k * (k - 1)\n    let denominator := (n - 1) * (n - d * k) + numerator\n    let threshold : ℝ := (numerator : ℝ) / (denominator : ℝ)\n    ∀ (p : ℝ), 0 ≤ p → p ≤ 1 →\n      let Tables := (Fin n → Fin m) × (Fin n → Fin m)\n      let detWin (σ : Tables) : ℝ :=\n        ∑ xy : Fin n × Fin n,\n          if (xy.1 = xy.2 ↔ σ.1 xy.1 = σ.2 xy.2) then\n            if xy.1 = xy.2 then p / (n : ℝ) else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1))\n          else 0\n      let mixedWin (ρ : Convexity.StdSimplex ℝ Tables) : ℝ :=\n        ∑ σ : Tables, ρ.weights σ * detWin σ\n      (∃ ρ : Convexity.StdSimplex ℝ Tables,\n        (∀ σ : Tables, 0 < ρ.weights σ → ∀ x : Fin n, σ.1 x = σ.2 x) ∧\n        ∀ τ : Convexity.StdSimplex ℝ Tables, mixedWin τ ≤ mixedWin ρ) ↔ threshold ≤ p\n",
+    "state": "preparing",
+    "target_digest": "a406aeea75dde8a902bb60e2f92bf8535dbdf606058747a60b0d053ef61a923d"
+  },
+  "target_id": "proposition"
+}
