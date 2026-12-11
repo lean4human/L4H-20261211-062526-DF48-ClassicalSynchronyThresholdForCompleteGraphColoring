@@ -24,6 +24,30 @@
           "value": "对指定范围内的每一组顶点数和颜色数，精确确定同步策略能够达到经典最优获胜概率所需的最小相同输入概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Two colors give the zero common-block branch, a zero remainder gives balanced equal classes, and exact threshold equality is included in the optimum side. The two probability endpoints have direct strategies as stated by the paper.",
+        "correspondence": {
+          "conclusion": "The target asks for existence of a globally optimal synchronous classical mixture exactly at and above the proposed threshold for every admissible size pair. Both directions and the equality case are integral obligations.",
+          "correspondence": "The frozen English text and decoded English and Chinese publication statements agree in all formula contents, mathematical definitions, quantifiers and conditions. The Lean terms encode the same probability, local tables, supportwise synchrony and universal optimality comparison.",
+          "definitions": "The source’s finite ordered vertex pair distribution, same-input same-output equivalence, local deterministic table pairs, and full classical mixture space are represented directly. The candidate threshold is expressed using natural quotient, remainder, integer square root and real division.",
+          "hypotheses": "The source restricts the nontrivial vertex and color counts to at least two colors and strictly more vertices. Both probability endpoints treated by the source are retained in the real closed interval.",
+          "reviewer": "site-review-Dnj-DX15vbdjBQNEu5SvRCL4uA5XqE39gbm5aEOdcYk",
+          "scope": "The classical threshold branch is explicitly asked by the original authors. Their distinct classical closed-form value question is already registered and proved. Section three, subsection four gives a finite threshold search for at least three colors. The registered candidate specifies an explicit formula including two colors.",
+          "source_statement": "The exact original question is in the second sentence of the first paragraph of section five, subsection one, printed page twenty-eight, of the November 2026 first arXiv version by Will Bolduc and Michael Jennings."
+        },
+        "dependencies": "The target imports Mathlib and uses finite types, finite sums, natural arithmetic and the real standard simplex. The related fixed Trureturing result uses the same game model and attains both low-diagonal scores. The complete closed-form threshold bridge remains a formal proof obligation.",
+        "domains": "Natural vertex and color counts, real probabilities in the closed unit interval, ordered pairs of finite vertices, functions to finite colors, and real standard simplex distributions over the finite product of table spaces.",
+        "evidence": {
+          "audit_sha256": "95aa4323eb087dfaf01c6d985e5c51bb41aff11a17d3e47caeff8dbbb8ab7cdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e05662272f9283ff1d377c9de2667b32bd50c944637721059b2c3c2201fb9e0"
+        },
+        "nonvacuity": "At three vertices and two colors the domain already admits both identical and distinct constant tables. Diagonal and off-diagonal weights normalize to one, and positive denominators follow from the size conditions and the index bounds in the supplied derivation.",
+        "preparer": "site-publication-3a141acff0afd32bd52b1c337ea17f0e89d99db4",
+        "reviewer": "site-review-Dnj-DX15vbdjBQNEu5SvRCL4uA5XqE39gbm5aEOdcYk",
+        "source_sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3",
+        "target_digest": "a406aeea75dde8a902bb60e2f92bf8535dbdf606058747a60b0d053ef61a923d"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "3a141acff0afd32bd52b1c337ea17f0e89d99db4",
         "sha256": "b082652c60b79c684560549dae79b19e85fa62a09dfac9debd2f23bb1351bfa3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a406aeea75dde8a902bb60e2f92bf8535dbdf606058747a60b0d053ef61a923d"
     }
   }
